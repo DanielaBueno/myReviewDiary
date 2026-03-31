@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>🌿 Mi Diario de Reseñas</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lora:ital,wght@0,400;0,500;1,400&family=Nunito:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <!-- Anti-flash: aplica la clase de modo antes de que el navegador pinte -->
+  <script>
+    (function() {
+      const p = localStorage.getItem('preferencia-modo');
+      if (p === 'oscuro') document.documentElement.classList.add('modo-oscuro');
+      else if (p === 'claro') document.documentElement.classList.add('modo-claro');
+    })();
+  </script>
+</head>
+
+<body>
+  <div class="app">
+
+    <!-- BARRA DE NAVEGACIÓN -->
+    <nav class="nav">
+      <span class="nav-brand" id="nav-brand">🌿 Mi Diario de Reseñas</span>
+      <div class="nav-links">
+        <button class="nav-btn activo" id="btn-inicio" data-vista="inicio">inicio</button>
+        <button class="nav-btn" id="btn-formulario" data-vista="formulario">+ nueva</button>
+        <button class="nav-btn" id="btn-historial" data-vista="historial">historial</button>
+        <button class="nav-btn" id="btn-estadisticas" data-vista="estadisticas">📊</button>
+      </div>
+      <button class="btn-modo-oscuro" id="btn-modo-oscuro" aria-label="Cambiar modo">🌙</button>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main">
+
+      <!-- VISTA: INICIO -->
+      <div id="vista-inicio">
+        <div class="hero">
+          <div class="deco-hojas">🌿 ✨ 🍃</div>
+          <h1 class="hero-titulo">mi pequeño<br><em>rincón de lecturas</em></h1>
+          <p class="hero-subtitulo">un diario íntimo de todo lo que leí, vi y sentí</p>
+          <div class="hero-estadisticas" id="estadisticas-inicio"></div>
+          <button class="btn-primario" id="btn-nueva-resena">+ escribir nueva reseña</button>
+        </div>
+        <div id="resenas-recientes"></div>
+        <div class="deco-pie">🌸 &nbsp;🍂 &nbsp;🌾 &nbsp;🌻 &nbsp;🍃</div>
+      </div>
+
+      <!-- VISTA: FORMULARIO -->
+      <div id="vista-formulario" class="oculto">
+        <div class="formulario-contenedor">
+          <h2 class="titulo-seccion" id="formulario-titulo">🌱 Nueva Reseña</h2>
+          <div class="pestanas-tipo" id="pestanas-tipo"></div>
+
+          <!-- PASO 1: Búsqueda o entrada manual -->
+          <div id="formulario-paso1">
+            <div class="caja-busqueda" id="contenido-busqueda"></div>
+            <div id="resultados-busqueda" class="oculto" style="margin-bottom:.75rem">
+              <p class="etiqueta-resultados">Selecciona el resultado correcto:</p>
+              <div id="lista-resultados"></div>
+            </div>
+            <div class="panel-manual" id="panel-manual">
+              <div class="panel-manual-titulo" id="panel-manual-titulo">✏️ ¿No encontraste lo que buscas? Ingrésalo manualmente</div>
+              <div id="campos-manuales"></div>
+              <div style="margin-top:.7rem">
+                <button class="btn-primario" id="btn-usar-manual">continuar con estos datos</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PASO 2: Formulario de evaluación -->
+          <div id="formulario-paso2" class="oculto">
+            <div class="tarjeta-meta" id="tarjeta-meta"></div>
+            <div class="panel-manual oculto" id="panel-editar-meta">
+              <div class="panel-manual-titulo">✏️ Editar información del título</div>
+              <div id="campos-editar-meta"></div>
+              <div style="margin-top:.7rem;display:flex;gap:.5rem">
+                <button class="btn-primario" id="btn-guardar-meta">guardar cambios</button>
+                <button class="btn-fantasma" id="btn-cancelar-meta">cancelar</button>
+              </div>
+            </div>
+            <div class="formulario-evaluacion" id="campos-evaluacion"></div>
+            <div class="acciones-formulario">
+              <button class="btn-fantasma" id="btn-cancelar-formulario">cancelar</button>
+              <button class="btn-primario" id="btn-guardar-resena">guardar reseña 🌿</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- VISTA: HISTORIAL -->
+      <div id="vista-historial" class="oculto">
+        <div class="historial-encabezado">
+          <h2 class="titulo-seccion">📖 mis reseñas</h2>
+          <div class="toggle-visualizacion">
+            <button class="btn-toggle-vista activo" id="btn-vista-galeria" title="Vista galería">⊞</button>
+            <button class="btn-toggle-vista" id="btn-vista-lista" title="Vista lista">☰</button>
+          </div>
+        </div>
+        <div class="filtros" id="panel-filtros">
+          <div class="grupo-filtro">
+            <label class="etiqueta-filtro">tipo</label>
+            <select class="select-filtro" id="filtro-tipo">
+              <option value="todos">todos</option>
+              <option value="libro">📚 Libro</option>
+              <option value="pelicula">🎬 Película</option>
+              <option value="serie">📺 Serie</option>
+              <option value="comic">🎨 Cómic/Manga</option>
+              <option value="fanfic">✍️ Fanfic</option>
+              <option value="webcomic">🌐 Webcomic</option>
+            </select>
+          </div>
+          <div class="grupo-filtro">
+            <label class="etiqueta-filtro" id="etiqueta-puntuacion-min">puntuación mín. 0</label>
+            <input type="range" min="0" max="10" step="0.5" value="0" class="slider-puntuacion pequeno" id="filtro-puntuacion-min">
+          </div>
+          <div class="grupo-filtro">
+            <label class="etiqueta-filtro">ordenar</label>
+            <select class="select-filtro" id="selector-orden">
+              <option value="fecha">más reciente</option>
+              <option value="puntuacion">mejor puntuación</option>
+              <option value="titulo">alfabético</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="panel-exportacion">
+          <div class="titulo-exportacion">📤 Exportar todas las reseñas</div>
+          <div class="botones-exportacion">
+            <button class="btn-exportar" id="btn-exportar-json">📦 JSON</button>
+            <button class="btn-exportar" id="btn-exportar-csv">📊 CSV</button>
+            <button class="btn-exportar" id="btn-exportar-markdown">📝 Markdown</button>
+          </div>
+        </div>
+
+        <div id="grilla-historial"></div>
+      </div>
+
+      <!-- VISTA: DETALLE -->
+      <div id="vista-detalle" class="oculto">
+        <div class="contenedor-detalle" id="contenido-detalle"></div>
+      </div>
+
+      <!-- VISTA: ESTADÍSTICAS -->
+      <div id="vista-estadisticas" class="oculto">
+        <h2 class="titulo-seccion">📊 estadísticas</h2>
+        <div id="contenido-estadisticas"></div>
+      </div>
+
+    </main>
+
+    <!-- NOTIFICACIÓN TOAST -->
+    <div id="toast" class="toast oculto"></div>
+
+    <!-- OVERLAY DE CARGA -->
+    <div id="overlay-carga" class="overlay-carga oculto">
+      <div class="spinner"></div>
+      <span id="mensaje-carga">buscando...</span>
+    </div>
+
+  </div>
+
+  <!-- MÓDULOS JAVASCRIPT (orden importa) -->
+  <script src="js/datos/tiposContenido.js"></script>
+  <script src="js/datos/configuracionFormulario.js"></script>
+  <script src="js/datos/camposMeta.js"></script>
+  <script src="js/datos/criteriosCalculo.js"></script>
+  <script src="js/datos/etiquetas.js"></script>
+  <script src="js/modulos/almacenamiento.js"></script>
+  <script src="js/modulos/utilidades.js"></script>
+  <script src="js/modulos/fecha.js"></script>
+  <script src="js/modulos/chips.js"></script>
+  <script src="js/modulos/modoOscuro.js"></script>
+  <script src="js/modulos/interfaz.js"></script>
+  <script src="js/modulos/busqueda.js"></script>
+  <script src="js/modulos/formulario.js"></script>
+  <script src="js/modulos/inicio.js"></script>
+  <script src="js/modulos/historial.js"></script>
+  <script src="js/modulos/detalle.js"></script>
+  <script src="js/modulos/exportacion.js"></script>
+  <script src="js/modulos/estadisticas.js"></script>
+  <script src="js/modulos/visualizacion.js"></script>
+  <script src="js/app.js"></script>
+</body>
+
+</html>

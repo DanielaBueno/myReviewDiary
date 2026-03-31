@@ -1,0 +1,1860 @@
+/* ============================================================
+   DIARIO DE RESEÑAS — Hoja de estilos principal
+   Organización:
+     1. Variables y reset
+     2. Layout general
+     3. Navegación
+     4. Componentes de botones
+     5. Vista Inicio (Hero y estadísticas)
+     6. Formulario — paso 1 (búsqueda y manual)
+     7. Formulario — paso 2 (evaluación)
+     8. Historial
+     9. Detalle de reseña
+    10. Utilidades (toast, overlay, animaciones)
+   ============================================================ */
+
+/* ── 1. VARIABLES Y RESET ── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --color-crema: #faf6f0;
+  --color-pergamino: #f0e8d8;
+  --color-salvia: #7a9e7e;
+  --color-musgo: #4d7255;
+  --color-corteza: #6b4c3b;
+  --color-texto: #3d2b1f;
+  --color-texto-suave: #7a6153;
+  --color-borde: #d4c4b0;
+  --color-sombra: rgba(61, 43, 31, .12);
+  --radio-borde: 14px;
+}
+
+body {
+  background: var(--color-crema);
+  color: var(--color-texto);
+  font-family: 'Lora', serif;
+}
+
+/* ── 2. LAYOUT GENERAL ── */
+
+.app {
+  min-height: 100vh;
+  background: var(--color-crema);
+  background-image:
+    radial-gradient(ellipse at 15% 10%, rgba(122, 158, 126, .13) 0%, transparent 55%),
+    radial-gradient(ellipse at 85% 90%, rgba(201, 184, 216, .15) 0%, transparent 55%);
+}
+
+.main {
+  max-width: 860px;
+  margin: 0 auto;
+  padding: 1.5rem 1rem 5rem;
+}
+
+.titulo-seccion {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--color-corteza);
+  margin-bottom: 1.25rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+/* ── 3. NAVEGACIÓN ── */
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .85rem 1.25rem;
+  background: rgba(240, 232, 216, .92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-borde);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--color-musgo);
+  cursor: pointer;
+  user-select: none;
+}
+
+.nav-links {
+  display: flex;
+  gap: .4rem;
+}
+
+.nav-btn {
+  background: none;
+  border: 1px solid transparent;
+  padding: .35rem .75rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-btn.activo {
+  background: var(--color-salvia);
+  color: #fff;
+  border-color: var(--color-salvia);
+}
+
+/* ── 4. BOTONES ── */
+
+.btn-primario {
+  background: var(--color-musgo);
+  color: #fff;
+  border: none;
+  padding: .6rem 1.3rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .88rem;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 2px 8px rgba(77, 114, 85, .28);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-primario:active {
+  background: var(--color-salvia);
+  transform: scale(.97);
+}
+
+.btn-primario:disabled {
+  opacity: .55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-fantasma {
+  background: none;
+  border: 1.5px solid var(--color-borde);
+  padding: .5rem 1.1rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .86rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-fantasma:active {
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+}
+
+.btn-fantasma.pequeno {
+  padding: .28rem .75rem;
+  font-size: .78rem;
+}
+
+.btn-peligro {
+  background: none;
+  border: 1.5px solid #c0735a;
+  padding: .5rem 1rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .86rem;
+  color: #c0735a;
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-peligro:active {
+  background: #c0735a;
+  color: #fff;
+}
+
+.btn-agregar {
+  background: none;
+  border: 1.5px dashed var(--color-borde);
+  padding: .38rem .9rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-agregar:active {
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+}
+
+.btn-calcular {
+  background: var(--color-pergamino);
+  border: 1.5px solid var(--color-salvia);
+  padding: .45rem 1rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .84rem;
+  color: var(--color-musgo);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-usar-puntuacion {
+  background: var(--color-salvia);
+  color: #fff;
+  border: none;
+  padding: .4rem .95rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-exportar {
+  background: var(--color-crema);
+  border: 1.5px solid var(--color-borde);
+  padding: .5rem 1rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .84rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-exportar:active {
+  border-color: var(--color-musgo);
+  color: var(--color-musgo);
+}
+
+/* ── 5. VISTA INICIO ── */
+
+.hero {
+  text-align: center;
+  padding: 2.5rem 1rem 1.75rem;
+}
+
+.deco-hojas {
+  font-size: 1.4rem;
+  letter-spacing: 8px;
+  margin-bottom: 1rem;
+  opacity: .65;
+}
+
+.hero-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.75rem, 5vw, 2.8rem);
+  color: var(--color-corteza);
+  line-height: 1.2;
+  margin-bottom: .75rem;
+}
+
+.hero-titulo em {
+  color: var(--color-musgo);
+  font-style: italic;
+}
+
+.hero-subtitulo {
+  font-family: 'Nunito', sans-serif;
+  color: var(--color-texto-suave);
+  font-size: .95rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-estadisticas {
+  display: flex;
+  gap: .6rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.pastilla-estadistica {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  padding: .3rem .9rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+}
+
+.deco-pie {
+  text-align: center;
+  font-size: 1.3rem;
+  letter-spacing: 12px;
+  opacity: .28;
+  margin-top: 2.5rem;
+}
+
+/* Sección "últimas reseñas" en el inicio */
+.resenas-recientes {
+  margin-top: 2rem;
+}
+
+.fila-tarjetas {
+  display: flex;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.mini-tarjeta {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: .9rem 1rem;
+  min-width: 130px;
+  text-align: center;
+  box-shadow: 0 2px 8px var(--color-sombra);
+}
+
+.mini-tipo {
+  font-size: 1.4rem;
+  display: block;
+  margin-bottom: .3rem;
+}
+
+.mini-titulo {
+  font-family: 'Lora', serif;
+  font-size: .82rem;
+  color: var(--color-texto);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ── 6. FORMULARIO PASO 1 ── */
+
+.formulario-contenedor {
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.pestanas-tipo {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.25rem;
+}
+
+.pestana-tipo {
+  background: var(--color-pergamino);
+  border: 1.5px solid var(--color-borde);
+  padding: .38rem .8rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .8rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.caja-busqueda {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.1rem;
+  margin-bottom: .75rem;
+}
+
+.etiqueta-campo {
+  display: block;
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  margin-bottom: .4rem;
+  font-weight: 500;
+}
+
+.fila-busqueda {
+  display: flex;
+  gap: .55rem;
+}
+
+.input-campo {
+  flex: 1;
+  padding: .6rem .9rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-crema);
+  font-family: 'Lora', serif;
+  font-size: .93rem;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+
+.input-campo:focus {
+  border-color: var(--color-salvia);
+}
+
+.nota-busqueda {
+  font-family: 'Nunito', sans-serif;
+  font-size: .74rem;
+  color: var(--color-texto-suave);
+  margin-top: .45rem;
+  opacity: .8;
+}
+
+.etiqueta-resultados {
+  font-family: 'Nunito', sans-serif;
+  font-size: .8rem;
+  color: var(--color-texto-suave);
+  margin-bottom: .5rem;
+}
+
+.resultado-busqueda {
+  display: flex;
+  gap: .75rem;
+  align-items: center;
+  background: var(--color-crema);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: .65rem .9rem;
+  margin-bottom: .4rem;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.resultado-busqueda:active {
+  border-color: var(--color-salvia);
+  background: var(--color-pergamino);
+}
+
+.resultado-portada {
+  width: 38px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.resultado-portada-ph {
+  width: 38px;
+  height: 54px;
+  background: var(--color-pergamino);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.resultado-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .9rem;
+  color: var(--color-corteza);
+}
+
+.resultado-autor {
+  font-size: .78rem;
+  color: var(--color-texto-suave);
+  margin-top: .1rem;
+}
+
+.resultado-meta {
+  font-family: 'Nunito', sans-serif;
+  font-size: .72rem;
+  color: var(--color-borde);
+  margin-top: .1rem;
+}
+
+/* Panel de entrada manual */
+.panel-manual {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.1rem;
+  margin-bottom: .75rem;
+}
+
+.panel-manual-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .92rem;
+  color: var(--color-corteza);
+  margin-bottom: .85rem;
+}
+
+.grilla-manual {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: .55rem;
+}
+
+@media (max-width: 500px) {
+  .grilla-manual {
+    grid-template-columns: 1fr;
+  }
+}
+
+.campo-manual {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.campo-manual.ancho-completo {
+  grid-column: 1 / -1;
+}
+
+.input-campo-completo {
+  width: 100%;
+  padding: .55rem .85rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-crema);
+  font-family: 'Lora', serif;
+  font-size: .88rem;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+
+.input-campo-completo:focus {
+  border-color: var(--color-salvia);
+}
+
+/* ── 7. FORMULARIO PASO 2 ── */
+
+/* Tarjeta de metadatos (portada + info del título seleccionado) */
+.tarjeta-meta {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.1rem;
+  margin-bottom: 1.1rem;
+}
+
+.meta-portada {
+  width: 68px;
+  height: 98px;
+  object-fit: cover;
+  border-radius: 8px;
+  box-shadow: 0 3px 10px var(--color-sombra);
+  flex-shrink: 0;
+}
+
+.meta-portada-ph {
+  width: 68px;
+  height: 98px;
+  background: var(--color-borde);
+  border-radius: 8px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.8rem;
+}
+
+.meta-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: var(--color-corteza);
+  margin-bottom: .15rem;
+}
+
+.meta-fila-info {
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-texto-suave);
+  margin-bottom: .1rem;
+}
+
+.meta-etiquetas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .3rem;
+  margin-top: .4rem;
+}
+
+.meta-etiqueta {
+  background: var(--color-crema);
+  border: 1px solid var(--color-borde);
+  border-radius: 10px;
+  padding: .1rem .5rem;
+  font-family: 'Nunito', sans-serif;
+  font-size: .72rem;
+  color: var(--color-texto-suave);
+}
+
+.meta-acciones {
+  display: flex;
+  gap: .5rem;
+  margin-top: .6rem;
+  flex-wrap: wrap;
+}
+
+.etiqueta-tipo {
+  display: inline-block;
+  padding: .16rem .55rem;
+  border-radius: 12px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .71rem;
+  color: #fff;
+  margin-bottom: .4rem;
+}
+
+/* Formulario de evaluación */
+.formulario-evaluacion {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.seccion-formulario {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.1rem;
+}
+
+.seccion-formulario-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .95rem;
+  color: var(--color-corteza);
+  margin-bottom: .85rem;
+}
+
+/* Puntuación */
+.fila-puntuacion {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+
+.puntuacion-hojas {
+  font-size: 1rem;
+  letter-spacing: 1px;
+}
+
+.puntuacion-numero {
+  font-family: 'Nunito', sans-serif;
+  font-size: 1rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  min-width: 44px;
+}
+
+.slider-puntuacion {
+  flex: 1;
+  -webkit-appearance: none;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--color-borde);
+  outline: none;
+}
+
+.slider-puntuacion::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--color-salvia);
+  cursor: pointer;
+  box-shadow: 0 2px 6px var(--color-sombra);
+}
+
+.slider-puntuacion.pequeno {
+  width: 110px;
+  flex: none;
+}
+
+/* Panel calculadora */
+.panel-calculadora {
+  background: var(--color-crema);
+  border: 1px solid var(--color-salvia);
+  border-radius: 12px;
+  padding: 1rem;
+  margin-top: .85rem;
+}
+
+.calc-titulo {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  margin-bottom: .75rem;
+}
+
+.calc-criterio {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .6rem;
+  flex-wrap: wrap;
+}
+
+.calc-etiqueta {
+  font-family: 'Nunito', sans-serif;
+  font-size: .79rem;
+  color: var(--color-texto-suave);
+  min-width: 155px;
+}
+
+.calc-peso {
+  font-family: 'Nunito', sans-serif;
+  font-size: .72rem;
+  color: var(--color-borde);
+  min-width: 36px;
+  text-align: right;
+}
+
+.calc-slider {
+  flex: 1;
+  min-width: 90px;
+  -webkit-appearance: none;
+  height: 4px;
+  border-radius: 3px;
+  background: var(--color-borde);
+  outline: none;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--color-salvia);
+  cursor: pointer;
+}
+
+.calc-valor {
+  font-family: 'Nunito', sans-serif;
+  font-size: .8rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  min-width: 26px;
+  text-align: right;
+}
+
+.calc-resultado {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .85rem;
+  padding-top: .75rem;
+  border-top: 1px solid var(--color-borde);
+  flex-wrap: wrap;
+}
+
+.calc-resultado-numero {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+}
+
+/* Grupos de radio */
+.grupo-radio {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem;
+}
+
+.opcion-radio input[type="radio"] {
+  display: none;
+}
+
+.opcion-radio label {
+  display: block;
+  padding: .35rem .9rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-borde);
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.opcion-radio input[type="radio"]:checked + label {
+  background: var(--color-musgo);
+  color: #fff;
+  border-color: var(--color-musgo);
+}
+
+/* Lista de puntos (me gustó / no me gustó) */
+.lista-puntos {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.fila-punto {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.punto-deco {
+  color: var(--color-salvia);
+  font-size: .9rem;
+  flex-shrink: 0;
+  width: 16px;
+  text-align: center;
+}
+
+.input-punto {
+  flex: 1;
+  padding: .5rem .75rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-crema);
+  font-family: 'Lora', serif;
+  font-size: .88rem;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+
+.input-punto:focus {
+  border-color: var(--color-salvia);
+}
+
+.btn-quitar-punto {
+  background: none;
+  border: none;
+  color: var(--color-borde);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0 .2rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.btn-quitar-punto:active {
+  color: #c0735a;
+}
+
+.fila-agregar {
+  margin-top: .35rem;
+}
+
+/* Evaluación objetiva */
+.grilla-evaluacion {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+.fila-evaluacion {
+  display: flex;
+  align-items: flex-start;
+  gap: .75rem;
+  flex-wrap: wrap;
+}
+
+.etiqueta-evaluacion {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  min-width: 160px;
+  padding-top: .38rem;
+}
+
+/* Campos de texto libre */
+.textarea-campo {
+  width: 100%;
+  padding: .9rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-crema);
+  font-family: 'Lora', serif;
+  font-size: .88rem;
+  color: var(--color-texto);
+  resize: vertical;
+  outline: none;
+  transition: border-color .2s;
+  line-height: 1.7;
+  -webkit-appearance: none;
+}
+
+.textarea-campo:focus {
+  border-color: var(--color-salvia);
+}
+
+.select-campo {
+  width: 100%;
+  padding: .55rem .85rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-crema);
+  font-family: 'Nunito', sans-serif;
+  font-size: .88rem;
+  color: var(--color-texto);
+  outline: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+}
+
+.acciones-formulario {
+  display: flex;
+  justify-content: flex-end;
+  gap: .75rem;
+  padding-top: .25rem;
+}
+
+/* ── 8. HISTORIAL ── */
+
+.filtros {
+  display: flex;
+  gap: .9rem;
+  flex-wrap: wrap;
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: .85rem 1rem;
+  margin-bottom: 1rem;
+  align-items: flex-end;
+}
+
+.grupo-filtro {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+}
+
+.etiqueta-filtro {
+  font-family: 'Nunito', sans-serif;
+  font-size: .75rem;
+  color: var(--color-texto-suave);
+}
+
+.select-filtro {
+  padding: .38rem .7rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 8px;
+  background: var(--color-crema);
+  font-family: 'Nunito', sans-serif;
+  font-size: .83rem;
+  color: var(--color-texto);
+  cursor: pointer;
+  outline: none;
+  -webkit-appearance: none;
+}
+
+.panel-exportacion {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: .9rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.titulo-exportacion {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  margin-bottom: .6rem;
+}
+
+.botones-exportacion {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+
+.grilla-tarjetas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: .85rem;
+}
+
+.tarjeta-resena {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all .2s;
+  box-shadow: 0 2px 8px var(--color-sombra);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tarjeta-resena:active {
+  transform: scale(.98);
+}
+
+.tarjeta-portada {
+  width: 100%;
+  height: 115px;
+  object-fit: cover;
+  display: block;
+}
+
+.tarjeta-cuerpo {
+  padding: .85rem;
+}
+
+.tarjeta-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .93rem;
+  color: var(--color-corteza);
+  margin-bottom: .15rem;
+}
+
+.tarjeta-autor {
+  font-size: .76rem;
+  color: var(--color-texto-suave);
+  margin-bottom: .35rem;
+}
+
+.tarjeta-puntuacion {
+  margin-bottom: .4rem;
+  display: flex;
+  align-items: center;
+  gap: .3rem;
+  font-size: .9rem;
+}
+
+.tarjeta-resumen {
+  font-size: .78rem;
+  color: var(--color-texto-suave);
+  line-height: 1.45;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: .4rem;
+}
+
+.tarjeta-fecha {
+  font-family: 'Nunito', sans-serif;
+  font-size: .71rem;
+  color: var(--color-borde);
+}
+
+.estado-vacio {
+  text-align: center;
+  padding: 3.5rem 1rem;
+  font-family: 'Lora', serif;
+  font-style: italic;
+  color: var(--color-texto-suave);
+  font-size: 1rem;
+}
+
+/* ── 9. DETALLE ── */
+
+.contenedor-detalle {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.detalle-hero {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.2rem;
+  margin: .75rem 0 1rem;
+}
+
+.detalle-portada {
+  width: 88px;
+  height: 124px;
+  object-fit: cover;
+  border-radius: 9px;
+  box-shadow: 0 4px 14px var(--color-sombra);
+  flex-shrink: 0;
+}
+
+.detalle-portada-ph {
+  width: 88px;
+  height: 124px;
+  background: var(--color-borde);
+  border-radius: 9px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+}
+
+.detalle-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.3rem;
+  color: var(--color-corteza);
+  margin: .3rem 0 .2rem;
+}
+
+.detalle-subtitulo {
+  font-size: .9rem;
+  color: var(--color-texto-suave);
+  margin-bottom: .2rem;
+}
+
+.detalle-extra {
+  font-family: 'Nunito', sans-serif;
+  font-size: .8rem;
+  color: var(--color-texto-suave);
+}
+
+.detalle-fecha {
+  font-family: 'Nunito', sans-serif;
+  font-size: .77rem;
+  color: var(--color-texto-suave);
+  margin-top: .4rem;
+}
+
+.detalle-seccion {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1.1rem;
+  margin-bottom: .85rem;
+}
+
+.detalle-seccion-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .9rem;
+  color: var(--color-corteza);
+  margin-bottom: .75rem;
+}
+
+.detalle-fila {
+  display: flex;
+  gap: .6rem;
+  margin-bottom: .4rem;
+  font-size: .88rem;
+  flex-wrap: wrap;
+}
+
+.detalle-fila-etiqueta {
+  font-family: 'Nunito', sans-serif;
+  font-size: .8rem;
+  color: var(--color-texto-suave);
+  min-width: 140px;
+  padding-top: .05rem;
+}
+
+.detalle-fila-valor {
+  color: var(--color-texto);
+  flex: 1;
+}
+
+.detalle-lista-puntos {
+  list-style: none;
+}
+
+.detalle-lista-puntos li {
+  font-size: .88rem;
+  color: var(--color-texto);
+  padding: .2rem 0;
+  display: flex;
+  gap: .5rem;
+}
+
+.detalle-lista-puntos li::before {
+  content: "🌿";
+  font-size: .78rem;
+  flex-shrink: 0;
+  padding-top: .12rem;
+}
+
+.detalle-lista-puntos.negativos li::before {
+  content: "🍂";
+}
+
+.detalle-texto-libre {
+  background: var(--color-crema);
+  border-left: 3px solid var(--color-salvia);
+  border-radius: 0 10px 10px 0;
+  padding: .9rem 1.1rem;
+  font-size: .88rem;
+  line-height: 1.75;
+  color: var(--color-texto);
+  white-space: pre-wrap;
+}
+
+.detalle-acciones {
+  display: flex;
+  gap: .45rem;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-top: .85rem;
+  border-top: 1px solid var(--color-borde);
+}
+
+.fila-confirmar-eliminar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+}
+
+.fila-confirmar-eliminar span {
+  font-size: .82rem;
+  color: #8b4513;
+  font-family: 'Nunito', sans-serif;
+}
+
+/* ── 10. UTILIDADES ── */
+
+.oculto {
+  display: none !important;
+}
+
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-musgo);
+  color: #fff;
+  padding: .6rem 1.4rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .87rem;
+  box-shadow: 0 4px 16px rgba(77, 114, 85, .4);
+  animation: subirDesdeAbajo .3s ease;
+  z-index: 999;
+  white-space: nowrap;
+}
+
+@keyframes subirDesdeAbajo {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+.overlay-carga {
+  position: fixed;
+  inset: 0;
+  background: rgba(250, 246, 240, .88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 200;
+  gap: .6rem;
+  font-family: 'Nunito', sans-serif;
+  color: var(--color-musgo);
+  font-size: .95rem;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2.5px solid var(--color-borde);
+  border-top-color: var(--color-salvia);
+  border-radius: 50%;
+  animation: girar .7s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODO OSCURO
+   Se activa añadiendo la clase .modo-oscuro al <html>.
+   Sobreescribe solo las variables de color — todo lo demás
+   hereda automáticamente.
+   ═══════════════════════════════════════════════════════════════ */
+
+html.modo-oscuro {
+  --color-crema:        #1a1612;
+  --color-pergamino:    #242018;
+  --color-salvia:       #6a9070;
+  --color-musgo:        #82b88a;
+  --color-corteza:      #d4a982;
+  --color-texto:        #e8ddd4;
+  --color-texto-suave:  #a89080;
+  --color-borde:        #3d3328;
+  --color-sombra:       rgba(0, 0, 0, .35);
+}
+
+/* Botón modo oscuro en la nav */
+.btn-modo-oscuro {
+  background: none;
+  border: 1px solid transparent;
+  padding: .3rem .5rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+  margin-left: .2rem;
+}
+
+.btn-modo-oscuro:hover {
+  background: var(--color-pergamino);
+  border-color: var(--color-borde);
+}
+
+html.modo-oscuro .btn-modo-oscuro {
+  filter: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   SISTEMA DE ETIQUETAS (chips tipo AO3)
+   ═══════════════════════════════════════════════════════════════ */
+
+.etiqueta-categoria-titulo {
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  margin-bottom: .4rem;
+}
+
+.chips-contenedor {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+  margin-bottom: .3rem;
+}
+
+.chip-etiqueta {
+  background: var(--color-crema);
+  border: 1.5px solid var(--color-borde);
+  padding: .22rem .7rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .75rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .18s;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.chip-etiqueta:hover {
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+}
+
+.chip-etiqueta.activo {
+  background: var(--color-musgo);
+  border-color: var(--color-musgo);
+  color: #fff;
+}
+
+/* Chips en la vista de detalle (solo lectura, no clicables) */
+.chip-detalle {
+  background: var(--color-pergamino);
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+  font-weight: 500;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   INPUT TYPE=DATE — estilos consistentes
+   ═══════════════════════════════════════════════════════════════ */
+
+input[type="date"].input-campo-completo {
+  color-scheme: light;
+  cursor: pointer;
+}
+
+html.modo-oscuro input[type="date"].input-campo-completo {
+  color-scheme: dark;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   MODO OSCURO
+   Activado por: clase .modo-oscuro en <html>, o por prefers-color-scheme
+   ═══════════════════════════════════════════════════════════════ */
+
+@media (prefers-color-scheme: dark) {
+  html:not(.modo-claro) {
+    --color-crema:        #1a1612;
+    --color-pergamino:    #241f1a;
+    --color-salvia:       #7a9e7e;
+    --color-musgo:        #8fb892;
+    --color-corteza:      #c9a882;
+    --color-texto:        #e8ddd2;
+    --color-texto-suave:  #a89585;
+    --color-borde:        #3d3028;
+    --color-sombra:       rgba(0, 0, 0, .35);
+  }
+}
+
+html.modo-oscuro {
+  --color-crema:        #1a1612;
+  --color-pergamino:    #241f1a;
+  --color-salvia:       #7a9e7e;
+  --color-musgo:        #8fb892;
+  --color-corteza:      #c9a882;
+  --color-texto:        #e8ddd2;
+  --color-texto-suave:  #a89585;
+  --color-borde:        #3d3028;
+  --color-sombra:       rgba(0, 0, 0, .35);
+}
+
+/* Forzar modo claro (anula prefers-color-scheme) */
+html.modo-claro {
+  --color-crema:        #faf6f0;
+  --color-pergamino:    #f0e8d8;
+  --color-salvia:       #7a9e7e;
+  --color-musgo:        #4d7255;
+  --color-corteza:      #6b4c3b;
+  --color-texto:        #3d2b1f;
+  --color-texto-suave:  #7a6153;
+  --color-borde:        #d4c4b0;
+  --color-sombra:       rgba(61, 43, 31, .12);
+}
+
+/* Botón de modo oscuro en la nav */
+.btn-modo-oscuro {
+  background: none;
+  border: 1px solid var(--color-borde);
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-size: .95rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color .2s, background .2s;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-modo-oscuro:active {
+  background: var(--color-pergamino);
+}
+
+/* Ajustes de nav para acomodar el botón extra */
+.nav {
+  gap: .5rem;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CAMPO DE FECHA TRIPLE (día / mes / año)
+   ═══════════════════════════════════════════════════════════════ */
+
+.campo-fecha-triple {
+  display: flex;
+  gap: .4rem;
+  align-items: center;
+}
+
+.campo-fecha-triple .input-fecha-parte {
+  padding: .55rem .5rem;
+  border: 1.5px solid var(--color-borde);
+  border-radius: 10px;
+  background: var(--color-crema);
+  font-family: 'Lora', serif;
+  font-size: .88rem;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color .2s;
+  text-align: center;
+  -webkit-appearance: none;
+}
+
+.campo-fecha-triple .input-fecha-parte:focus {
+  border-color: var(--color-salvia);
+}
+
+.campo-fecha-triple .input-fecha-dia,
+.campo-fecha-triple .input-fecha-mes {
+  width: 52px;
+}
+
+.campo-fecha-triple .input-fecha-anio {
+  width: 68px;
+}
+
+.campo-fecha-triple .separador-fecha {
+  color: var(--color-texto-suave);
+  font-family: 'Nunito', sans-serif;
+  font-size: .9rem;
+  user-select: none;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   CHIPS DE ETIQUETAS (sistema tipo AO3)
+   ═══════════════════════════════════════════════════════════════ */
+
+.seccion-etiquetas {
+  display: flex;
+  flex-direction: column;
+  gap: .85rem;
+}
+
+.grupo-etiquetas {
+  display: flex;
+  flex-direction: column;
+  gap: .4rem;
+}
+
+.grupo-etiquetas-titulo {
+  font-family: 'Nunito', sans-serif;
+  font-size: .75rem;
+  color: var(--color-texto-suave);
+  font-weight: 600;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+
+.chips-grupo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .35rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: .28rem .75rem;
+  border-radius: 20px;
+  border: 1.5px solid var(--color-borde);
+  background: var(--color-crema);
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: background .15s, border-color .15s, color .15s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  white-space: nowrap;
+}
+
+.chip:active {
+  transform: scale(.96);
+}
+
+.chip.seleccionado {
+  background: var(--color-musgo);
+  border-color: var(--color-musgo);
+  color: #fff;
+}
+
+/* Chips en vista de detalle (solo lectura) */
+.chip.chip-solo-lectura {
+  cursor: default;
+  background: var(--color-pergamino);
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+  font-weight: 500;
+}
+
+.chip.chip-solo-lectura:active {
+  transform: none;
+}
+
+/* Input personalizado para chip nuevo */
+.chip-personalizado-fila {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  margin-top: .2rem;
+}
+
+.input-chip-nuevo {
+  flex: 1;
+  max-width: 200px;
+  padding: .28rem .7rem;
+  border: 1.5px dashed var(--color-borde);
+  border-radius: 20px;
+  background: var(--color-crema);
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-texto);
+  outline: none;
+  transition: border-color .2s;
+  -webkit-appearance: none;
+}
+
+.input-chip-nuevo:focus {
+  border-color: var(--color-salvia);
+  border-style: solid;
+}
+
+.btn-agregar-chip {
+  background: none;
+  border: 1.5px dashed var(--color-borde);
+  padding: .25rem .6rem;
+  border-radius: 20px;
+  font-family: 'Nunito', sans-serif;
+  font-size: .75rem;
+  color: var(--color-texto-suave);
+  cursor: pointer;
+  transition: all .2s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-agregar-chip:active {
+  border-color: var(--color-salvia);
+  color: var(--color-musgo);
+  border-style: solid;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   HISTORIAL — encabezado con toggle de vista
+   ═══════════════════════════════════════════════════════════════ */
+
+.historial-encabezado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.historial-encabezado .titulo-seccion {
+  margin-bottom: 0;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.toggle-visualizacion {
+  display: flex;
+  gap: .3rem;
+}
+
+.btn-toggle-vista {
+  background: var(--color-pergamino);
+  border: 1.5px solid var(--color-borde);
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-texto-suave);
+  transition: all .2s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn-toggle-vista.activo {
+  background: var(--color-musgo);
+  border-color: var(--color-musgo);
+  color: #fff;
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   VISTA LISTA COMPACTA
+   ═══════════════════════════════════════════════════════════════ */
+
+.lista-compacta {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+}
+
+.fila-lista-resena {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: .65rem .9rem;
+  cursor: pointer;
+  transition: transform .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.fila-lista-resena:active {
+  transform: scale(.99);
+}
+
+.lista-portada {
+  width: 36px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: 5px;
+  flex-shrink: 0;
+}
+
+.lista-portada-ph {
+  width: 36px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+  background: var(--color-borde);
+  border-radius: 5px;
+}
+
+.lista-cuerpo {
+  flex: 1;
+  min-width: 0;
+}
+
+.lista-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .9rem;
+  color: var(--color-corteza);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lista-autor {
+  font-size: .74rem;
+  color: var(--color-texto-suave);
+  margin-top: .1rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.lista-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .15rem;
+  flex-shrink: 0;
+}
+
+.lista-hojas {
+  font-size: .82rem;
+  letter-spacing: 1px;
+}
+
+.lista-score {
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+}
+
+.lista-fecha {
+  font-family: 'Nunito', sans-serif;
+  font-size: .68rem;
+  color: var(--color-borde);
+}
+
+/* ═══════════════════════════════════════════════════════════════
+   ESTADÍSTICAS
+   ═══════════════════════════════════════════════════════════════ */
+
+.stats-grilla-resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: .75rem;
+  margin-bottom: .85rem;
+}
+
+.tarjeta-stat {
+  background: var(--color-pergamino);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 1rem 1.1rem;
+  margin-bottom: .85rem;
+}
+
+.tarjeta-stat-titulo {
+  font-family: 'Playfair Display', serif;
+  font-size: .88rem;
+  color: var(--color-corteza);
+  margin-bottom: .75rem;
+}
+
+.stat-numero-grande {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.2rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.resumen-top-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: .86rem;
+  padding: .25rem 0;
+  border-bottom: 1px solid var(--color-borde);
+  gap: .5rem;
+}
+
+.resumen-top-item:last-child {
+  border-bottom: none;
+}
+
+.resumen-top-score {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  flex-shrink: 0;
+}
+
+/* Filas de ranking con barra de progreso */
+.fila-ranking {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .5rem;
+  font-size: .84rem;
+}
+
+.ranking-valor {
+  font-family: 'Nunito', sans-serif;
+  font-size: .82rem;
+  color: var(--color-texto);
+  min-width: 120px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 0;
+}
+
+.barra-stat-track {
+  flex: 1;
+  height: 6px;
+  background: var(--color-borde);
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.barra-stat-fill {
+  height: 100%;
+  background: var(--color-salvia);
+  border-radius: 3px;
+  transition: width .4s ease;
+}
+
+.ranking-conteo {
+  font-family: 'Nunito', sans-serif;
+  font-size: .78rem;
+  color: var(--color-musgo);
+  font-weight: 600;
+  min-width: 24px;
+  text-align: right;
+  flex-shrink: 0;
+}
